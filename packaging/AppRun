@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Entry point of the AppImage: put the bundled tools first on PATH and start the app.
+
+set -eu
+
+APPDIR=${APPDIR:-$(dirname "$(readlink -f "$0")")}
+export APPDIR
+
+PATH="$APPDIR/usr/bin:$APPDIR/usr/python/bin:$PATH"
+export PATH
+QMK_HOME="$APPDIR/usr/share/qmk_firmware_mod/qmk_firmware"
+export QMK_HOME
+PYTHONNOUSERSITE=1
+PYTHONDONTWRITEBYTECODE=1
+export PYTHONNOUSERSITE PYTHONDONTWRITEBYTECODE
+unset PYTHONHOME PYTHONPATH
+
+exec "$APPDIR/usr/python/bin/python3" -m qmk_firmware_mod "$@"

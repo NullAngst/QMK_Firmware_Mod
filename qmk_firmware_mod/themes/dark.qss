@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Dark theme. @names are replaced with the theme's colors at load time. */
+QWidget { font-size: 10pt; }
+QListWidget#sidebar { background: @surface; border: none; border-right: 1px solid @border; padding-top: 6px; }
+QListWidget#sidebar::item { padding: 7px 14px; border-radius: 6px; margin: 1px 6px; }
+QListWidget#sidebar::item:selected { background: @accent; color: #ffffff; }
+QFrame#header { background: @surface; border-bottom: 1px solid @border; }
+QLabel#boardName { font-size: 13pt; font-weight: 600; }
+QLabel#muted, QLabel.muted { color: @muted; }
+QLabel#warning { color: @warning; font-weight: 600; }
+QLabel#pageTitle { font-size: 14pt; font-weight: 600; }
+QGroupBox { border: 1px solid @border; border-radius: 6px; margin-top: 12px; padding: 8px; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; font-weight: 600; }
+QPushButton { padding: 5px 12px; border: 1px solid @border; border-radius: 5px; background: @surface; }
+QPushButton:hover { border-color: @accent; }
+QPushButton#primary { background: @accent; color: #ffffff; border-color: @accent; }
+QPushButton#danger { color: @warning; border-color: @warning; }
+QPushButton:disabled { color: @muted; border-color: @border; }
+QPushButton#primary:disabled { background: @border; border-color: @border; color: @muted; }
+QTabBar::tab { padding: 6px 12px; }
+QTabBar::tab:selected { color: @accent; border-bottom: 2px solid @accent; }
+QPlainTextEdit, QTextEdit, QLineEdit, QSpinBox, QComboBox { border: 1px solid @border; border-radius: 4px; padding: 3px; background: @surface; }
+QFrame#banner { background: @surface; border: 1px solid @warning; border-radius: 6px; }
+QToolTip { border: 1px solid @border; padding: 4px; }

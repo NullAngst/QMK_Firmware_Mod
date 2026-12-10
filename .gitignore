@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+bundle/
+dist/
+*.AppImage
+qmk_firmware_mod/_version.py
+*.egg-info/
+build/
