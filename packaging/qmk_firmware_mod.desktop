@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=QMK_Firmware_Mod
+GenericName=Keyboard configurator
+Comment=Configure and flash QMK keyboards, including Keychron boards
+Exec=qmk_firmware_mod
+Icon=qmk_firmware_mod
+Categories=Utility;Settings;HardwareSettings;
+Keywords=QMK;VIA;Keychron;keyboard;firmware;keymap;
+Terminal=false

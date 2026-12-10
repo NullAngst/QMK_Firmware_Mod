@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmk_firmware_mod"
+version = "1.0.0"
+description = "Configure and flash QMK keyboards on Linux, with first-class Keychron support"
+readme = "README.md"
+license = "GPL-3.0-only"
+requires-python = ">=3.10"
+dependencies = ["PyQt6", "pyudev", "hjson"]
+
+[project.scripts]
+qmk_firmware_mod = "qmk_firmware_mod.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["qmk_firmware_mod*"]
+
+[tool.setuptools.package-data]
+"qmk_firmware_mod.themes" = ["*.qss"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyqt6"
